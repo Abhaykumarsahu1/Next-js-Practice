@@ -1,0 +1,26 @@
+name: Deploy Next.js to EC2
+
+on:
+  push:
+    branches: [main]   
+  workflow_dispatch:   # lets you trigger it manually from the Actions tab
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: SSH into EC2 and deploy
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script: |
+            set -e
+            cd ~/app
+            git pull origin main
+            npm ci
+            npm run build
+            pm2 restart birthday || pm2 start npm --name "birthday" -- start
+            pm2 save
