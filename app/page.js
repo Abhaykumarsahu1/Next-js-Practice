@@ -1,69 +1,69 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+
+"use client";
+
+import { useState } from "react";
 
 export default function Home() {
+  const [surprise, setSurprise] = useState(false);
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.js</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="birthday">
+      <div className="stars">✦　 ✧　　 ✦　　✧</div>
+
+      <div className="content">
+        <div className="eyebrow">
+          ✨ A SPECIAL DAY ✨
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="cake">🎂</div>
+
+        <h1>
+          Happy Birthday,
+          <span> Abhay!</span>
+        </h1>
+
+        <p className="subtitle">
+          Another year. Another adventure.
+          <br />
+          And a whole universe of possibilities.
+        </p>
+
+        <div className="divider">
+          <span>✦</span>
         </div>
-      </main>
-    </div>
+
+        <p className="message">
+          May your days be filled with laughter,
+          your dreams turn into reality, and
+          your journey be nothing short of extraordinary.
+        </p>
+
+        <button
+          onClick={() => setSurprise(!surprise)}
+        >
+          {surprise ? "Hide Surprise ✨" : "Open Your Surprise 🎁"}
+        </button>
+
+        {surprise && (
+          <div className="surprise">
+            <h2>Keep shining, Abhay! 🌟</h2>
+            <p>
+              The best chapters of your story
+              are still waiting to be written.
+              Make this year unforgettable!
+            </p>
+          </div>
+        )}
+
+        <div className="footer">
+          MADE WITH ❤️ JUST FOR YOU
+        </div>
+      </div>
+
+      <div className="balloon b1">🎈</div>
+      <div className="balloon b2">🎈</div>
+      <div className="balloon b3">🎈</div>
+      <div className="balloon b4">🎈</div>
+    </main>
   );
 }

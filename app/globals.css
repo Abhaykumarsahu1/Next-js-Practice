@@ -1,49 +1,181 @@
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #100e25;
+  color: white;
+}
+
+.birthday {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 40px 20px;
+  background:
+    radial-gradient(circle at 20% 20%, #563b78 0%, transparent 35%),
+    radial-gradient(circle at 80% 80%, #382b69 0%, transparent 40%),
+    linear-gradient(135deg, #100e25, #211735, #11152d);
+}
+
+.content {
+  max-width: 650px;
+  width: 100%;
+  text-align: center;
+  z-index: 2;
+  padding: 45px 25px;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 28px;
+  background: rgba(255,255,255,0.055);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 20px 80px rgba(0,0,0,0.3);
+  animation: appear 1s ease;
+}
+
+.eyebrow {
+  color: #e8b9ff;
+  letter-spacing: 5px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.cake {
+  font-size: 85px;
+  margin: 25px 0;
+  animation: float 3s ease-in-out infinite;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 7vw, 65px);
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+h1 span {
+  display: block;
+  color: #e5b7ff;
+  text-shadow: 0 0 30px rgba(220,160,255,0.4);
+}
+
+.subtitle {
+  margin-top: 20px;
+  color: #d1c9e0;
+  line-height: 1.9;
+  font-size: 14px;
+}
+
+.divider {
+  margin: 28px 0;
+  color: #e5b7ff;
+}
+
+.message {
+  max-width: 440px;
+  margin: auto;
+  color: #c4bad7;
+  font-size: 13px;
+  line-height: 2;
+}
+
+button {
+  margin-top: 32px;
+  border: none;
+  padding: 15px 28px;
+  border-radius: 30px;
+  background: linear-gradient(90deg, #c58bfa, #f0a9dc);
+  color: #21152e;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px #c58bfa55;
+}
+
+.surprise {
+  margin-top: 25px;
+  padding: 20px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 18px;
+  animation: appear 0.5s ease;
+}
+
+.surprise h2 {
+  font-family: 'Playfair Display', serif;
+  color: #e5b7ff;
+  font-size: 23px;
+}
+
+.surprise p {
+  margin-top: 10px;
+  color: #d1c9e0;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.footer {
+  margin-top: 40px;
+  color: #9c8caf;
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+.stars {
+  position: absolute;
+  top: 10%;
+  color: #f0caff;
+  font-size: 30px;
+  opacity: 0.5;
+  animation: float 4s infinite ease-in-out;
+}
+
+.balloon {
+  position: absolute;
+  font-size: 48px;
+  opacity: 0.6;
+  animation: float 4s infinite ease-in-out;
+}
+
+.b1 { top: 12%; left: 8%; }
+.b2 { top: 22%; right: 10%; animation-delay: 1s; }
+.b3 { bottom: 15%; left: 12%; animation-delay: 2s; }
+.b4 { bottom: 12%; right: 8%; animation-delay: 1.5s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-html {
-  height: 100%;
-}
+@media (max-width: 600px) {
+  .content {
+    padding: 35px 20px;
+  }
 
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+  .balloon {
+    font-size: 30px;
   }
 }
