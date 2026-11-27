@@ -46,7 +46,7 @@ export default function Home() {
 
         {surprise && (
           <div className="surprise">
-            <h2>Keep shining, Abhay! 🌟</h2>
+            <h2>Keep shining, Abhay THE LEGNED! 🌟</h2>
             <p>
               The best chapters of your story
               are still waiting to be written.
