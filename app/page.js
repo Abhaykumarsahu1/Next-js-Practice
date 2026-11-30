@@ -12,7 +12,7 @@ export default function Home() {
 
       <div className="content">
         <div className="eyebrow">
-          ✨ A SPECIAL DAY ✨
+          ✨ A SPECIAL DAY FOR YOU, THE LEGEND MR. ABHAY✨
         </div>
 
         <div className="cake">🎂</div>
