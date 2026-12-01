@@ -25,7 +25,7 @@ export default function Home() {
         <p className="subtitle">
           Another year. Another adventure.
           <br />
-          And a whole universe of possibilities.
+          And a whole universe of possibilities. their are infinite chances until you are alive.
         </p>
 
         <div className="divider">
